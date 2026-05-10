@@ -1,0 +1,302 @@
+:root {
+    --color-primary: #58cc02;
+    --color-primary-dark: #46a302;
+    --color-secondary: #1cb0f6;
+    --color-secondary-dark: #1899d6;
+    --color-danger: #ff4b4b;
+    --color-bg: #ffffff;
+    --color-text: #4b4b4b;
+    --color-border: #e5e5e5;
+    --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --radius: 16px;
+    --shadow: 0 4px 0 rgba(0,0,0,0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: #f7f7f7;
+    color: var(--color-text);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#app {
+    width: 100%;
+    max-width: 800px;
+    height: 100%;
+    max-height: 600px;
+    background: var(--color-bg);
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    transition: opacity 0.3s ease;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+    display: none;
+}
+
+/* Typography & UI Elements */
+h1.logo {
+    font-size: 3rem;
+    color: var(--color-secondary);
+    margin-bottom: 10px;
+}
+
+h1.logo span {
+    color: var(--color-primary);
+    font-weight: 900;
+}
+
+.tagline {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: #777;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: var(--radius);
+    padding: 12px 24px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: transform 0.1s, background-color 0.2s;
+    user-select: none;
+}
+
+button:active {
+    transform: translateY(2px);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: white;
+    box-shadow: 0 4px 0 var(--color-primary-dark);
+}
+
+.btn-secondary {
+    background-color: var(--color-secondary);
+    color: white;
+    box-shadow: 0 4px 0 var(--color-secondary-dark);
+}
+
+.btn-small {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    background-color: #eee;
+    color: #666;
+}
+
+/* Webcam Container */
+.webcam-container {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 4/3;
+    background: #000;
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+#webcam {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1); /* Mirror effect */
+}
+
+#calibration-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.status-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+/* Game Elements */
+.game-hud {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    font-weight: 900;
+    font-size: 1.5rem;
+    pointer-events: none;
+}
+
+#game-container {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+
+.card {
+    background: white;
+    border: 3px solid var(--color-border);
+    border-radius: 24px;
+    padding: 40px;
+    width: 80%;
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    box-shadow: var(--shadow);
+}
+
+.answers-container {
+    display: flex;
+    width: 100%;
+    gap: 20px;
+    justify-content: space-around;
+}
+
+.answer-zone {
+    flex: 1;
+    max-width: 300px;
+    background: #f0f0f0;
+    border: 3px solid var(--color-border);
+    border-radius: 24px;
+    padding: 30px;
+    text-align: center;
+    transition: transform 0.2s, background-color 0.2s;
+    position: relative;
+}
+
+.answer-zone.active {
+    background-color: #e1f5fe;
+    border-color: var(--color-secondary);
+    transform: scale(1.05);
+}
+
+.answer-zone .label {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--color-secondary);
+    color: white;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+}
+
+.answer-text {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+/* Tilt Indicator */
+#tilt-indicator {
+    width: 60%;
+    height: 10px;
+    background: #eee;
+    border-radius: 5px;
+    position: relative;
+    margin-top: 20px;
+}
+
+#tilt-bar {
+    position: absolute;
+    height: 100%;
+    width: 40%;
+    left: 30%;
+    background: #ddd;
+    border-radius: 5px;
+}
+
+#tilt-cursor {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: var(--color-primary);
+    border-radius: 50%;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: left 0.1s ease-out;
+}
+
+/* Flash Overlay */
+#flash-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(255, 75, 75, 0.4);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.1s;
+    z-index: 9999;
+}
+
+#flash-overlay.active {
+    opacity: 1;
+}
+
+/* End Screen */
+.final-score-container {
+    margin: 40px 0;
+    text-align: center;
+}
+
+#final-score {
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--color-primary);
+}
+
+.game-footer {
+    padding: 20px;
+}
